@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.coursework.controller.MainController">
+  <center>
+    <VBox alignment="CENTER" spacing="12.0">
+      <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+      </padding>
+      <Label text="Investment Management System"/>
+      <Label fx:id="statusLabel"/>
+    </VBox>
+  </center>
+</BorderPane>
