@@ -38,12 +38,12 @@ CREATE TABLE `app_user` (
 --
 
 INSERT INTO `app_user` (`id_user`, `login`, `password`) VALUES
-(1, 'admin', 'admin_hash'),
-(2, 'client_ivanov', 'hash_ivanov'),
-(3, 'client_petrov', 'hash_petrov'),
-(4, 'client_sidorov', 'hash_sidorov'),
-(5, 'client_alpha', 'hash_alpha'),
-(6, 'client_beta', 'hash_beta');
+(1, 'admin', 'Admin#2026'),
+(2, 'client_ivanov', 'Ivanov#2026'),
+(3, 'client_petrov', 'Petrov#2026'),
+(4, 'client_sidorov', 'Sidorov#2026'),
+(5, 'client_alpha', 'Alpha#2026'),
+(6, 'client_beta', 'Beta#2026');
 
 -- --------------------------------------------------------
 
