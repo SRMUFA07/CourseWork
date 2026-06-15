@@ -5,22 +5,27 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="org.example.coursework.controller.MainController">
   <center>
-    <VBox alignment="CENTER" spacing="12.0" maxWidth="420.0">
+    <VBox alignment="CENTER" spacing="12.0">
       <padding>
         <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
       </padding>
       <Label text="Investment Management System" style="-fx-font-size: 20px;"/>
       <Label text="Вход в систему"/>
-      <TextField fx:id="loginField" promptText="Логин"/>
-      <PasswordField fx:id="passwordField" promptText="Пароль"/>
+      <HBox alignment="CENTER" spacing="8.0">
+        <TextField fx:id="loginField" promptText="Логин"/>
+        <PasswordField fx:id="passwordField" promptText="Пароль"/>
+      </HBox>
       <HBox alignment="CENTER" spacing="8.0">
         <Button fx:id="loginButton" text="Войти" onAction="#handleLogin"/>
         <Button fx:id="logoutButton" text="Выйти" onAction="#handleLogout"/>
@@ -29,6 +34,62 @@
       <Label fx:id="statusLabel"/>
       <Label fx:id="userLabel"/>
       <Label fx:id="rolesLabel"/>
+      <Separator/>
+      <Label text="Регистрация клиента"/>
+      <GridPane hgap="8.0" vgap="8.0">
+        <Label text="Логин" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="registerLoginField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Пароль" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <PasswordField fx:id="registerPasswordField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Название" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="registerNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Тип собственности" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="registerOwnershipTypeField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Адрес" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="registerAddressField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Телефон" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="registerPhoneField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+      </GridPane>
+      <Button text="Зарегистрировать клиента" onAction="#handleRegisterClient"/>
+      <Separator/>
+      <Label text="Мои регистрационные данные"/>
+      <HBox alignment="CENTER" spacing="8.0">
+        <TextField fx:id="accountLoginField" promptText="Новый логин"/>
+        <PasswordField fx:id="accountPasswordField" promptText="Новый пароль или пусто"/>
+        <Button fx:id="updateAccountButton" text="Сохранить данные" onAction="#handleUpdateAccount"/>
+      </HBox>
+      <Separator/>
+      <Label text="Клиенты"/>
+      <TableView fx:id="clientsTable" prefHeight="240.0">
+        <columns>
+          <TableColumn fx:id="idClientColumn" text="ID клиента" prefWidth="80.0"/>
+          <TableColumn fx:id="idUserColumn" text="ID пользователя" prefWidth="110.0"/>
+          <TableColumn fx:id="nameColumn" text="Название" prefWidth="180.0"/>
+          <TableColumn fx:id="ownershipTypeColumn" text="Тип" prefWidth="90.0"/>
+          <TableColumn fx:id="addressColumn" text="Адрес" prefWidth="240.0"/>
+          <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="130.0"/>
+        </columns>
+      </TableView>
+      <GridPane hgap="8.0" vgap="8.0">
+        <Label text="ID клиента" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="idClientField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="ID пользователя" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="idUserField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Название" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Тип собственности" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="ownershipTypeField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Адрес" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="addressField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Телефон" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="phoneField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+      </GridPane>
+      <HBox alignment="CENTER" spacing="8.0">
+        <Button fx:id="createClientButton" text="Добавить" onAction="#handleCreateClient"/>
+        <Button fx:id="updateClientButton" text="Сохранить" onAction="#handleUpdateClient"/>
+        <Button fx:id="deleteClientButton" text="Удалить" onAction="#handleDeleteClient"/>
+        <Button text="Очистить" onAction="#handleClearClientForm"/>
+      </HBox>
     </VBox>
   </center>
 </BorderPane>

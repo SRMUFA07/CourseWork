@@ -13,15 +13,18 @@ public class AuthService {
     private final AppUserDao appUserDao;
     private final RoleDao roleDao;
     private final PasswordValidator passwordValidator;
+    private final PasswordHashService passwordHashService;
 
     public AuthService() {
-        this(new AppUserDao(), new RoleDao(), new PasswordValidator());
+        this(new AppUserDao(), new RoleDao(), new PasswordValidator(), new PasswordHashService());
     }
 
-    public AuthService(AppUserDao appUserDao, RoleDao roleDao, PasswordValidator passwordValidator) {
+    public AuthService(AppUserDao appUserDao, RoleDao roleDao, PasswordValidator passwordValidator,
+                       PasswordHashService passwordHashService) {
         this.appUserDao = appUserDao;
         this.roleDao = roleDao;
         this.passwordValidator = passwordValidator;
+        this.passwordHashService = passwordHashService;
     }
 
     public Optional<UserSession> login(String login, String password) throws SQLException {
@@ -30,7 +33,7 @@ public class AuthService {
         }
 
         Optional<AppUser> user = appUserDao.findByLogin(login);
-        if (user.isEmpty() || !user.get().getPassword().equals(password)) {
+        if (user.isEmpty() || !passwordHashService.matches(password, user.get().getPasswordHash())) {
             return Optional.empty();
         }
 

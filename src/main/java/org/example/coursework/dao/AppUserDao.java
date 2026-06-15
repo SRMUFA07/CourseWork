@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public class AppUserDao {
     public Optional<AppUser> findById(long idUser) throws SQLException {
-        String sql = "SELECT id_user, login, password FROM app_user WHERE id_user = ?";
+        String sql = "SELECT id_user, login, password_hash FROM users WHERE id_user = ?";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -29,7 +29,7 @@ public class AppUserDao {
     }
 
     public Optional<AppUser> findByLogin(String login) throws SQLException {
-        String sql = "SELECT id_user, login, password FROM app_user WHERE login = ?";
+        String sql = "SELECT id_user, login, password_hash FROM users WHERE login = ?";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -46,12 +46,12 @@ public class AppUserDao {
     }
 
     public long create(AppUser appUser) throws SQLException {
-        String sql = "INSERT INTO app_user (login, password) VALUES (?, ?)";
+        String sql = "INSERT INTO users (login, password_hash) VALUES (?, ?)";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             statement.setString(1, appUser.getLogin());
-            statement.setString(2, appUser.getPassword());
+            statement.setString(2, appUser.getPasswordHash());
             statement.executeUpdate();
 
             try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
@@ -61,17 +61,29 @@ public class AppUserDao {
                     return idUser;
                 }
 
-                throw new SQLException("Creating app_user failed, no ID obtained.");
+                throw new SQLException("Creating user failed, no ID obtained.");
             }
         }
     }
 
-    public boolean updatePassword(long idUser, String password) throws SQLException {
-        String sql = "UPDATE app_user SET password = ? WHERE id_user = ?";
+    public boolean updatePasswordHash(long idUser, String passwordHash) throws SQLException {
+        String sql = "UPDATE users SET password_hash = ? WHERE id_user = ?";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, password);
+            statement.setString(1, passwordHash);
+            statement.setLong(2, idUser);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
+    public boolean updateLogin(long idUser, String login) throws SQLException {
+        String sql = "UPDATE users SET login = ? WHERE id_user = ?";
+
+        Connection connection = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, login);
             statement.setLong(2, idUser);
 
             return statement.executeUpdate() > 0;
@@ -79,7 +91,7 @@ public class AppUserDao {
     }
 
     public boolean deleteById(long idUser) throws SQLException {
-        String sql = "DELETE FROM app_user WHERE id_user = ?";
+        String sql = "DELETE FROM users WHERE id_user = ?";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -93,7 +105,7 @@ public class AppUserDao {
         return new AppUser(
                 resultSet.getLong("id_user"),
                 resultSet.getString("login"),
-                resultSet.getString("password")
+                resultSet.getString("password_hash")
         );
     }
 }

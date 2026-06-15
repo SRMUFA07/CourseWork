@@ -13,7 +13,7 @@ import java.util.Optional;
 
 public class RoleDao {
     public Optional<Role> findByName(String name) throws SQLException {
-        String sql = "SELECT id_role, name FROM role WHERE name = ?";
+        String sql = "SELECT id_role, name FROM roles WHERE name = ?";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -32,7 +32,7 @@ public class RoleDao {
     public List<Role> findByUserId(long idUser) throws SQLException {
         String sql = """
                 SELECT r.id_role, r.name
-                FROM role r
+                FROM roles r
                 JOIN roles_users ru ON ru.id_role = r.id_role
                 WHERE ru.id_user = ?
                 ORDER BY r.name

@@ -3,15 +3,15 @@ package org.example.coursework.model;
 public class AppUser {
     private long idUser;
     private String login;
-    private String password;
+    private String passwordHash;
 
     public AppUser() {
     }
 
-    public AppUser(long idUser, String login, String password) {
+    public AppUser(long idUser, String login, String passwordHash) {
         this.idUser = idUser;
         this.login = login;
-        this.password = password;
+        this.passwordHash = passwordHash;
     }
 
     public long getIdUser() {
@@ -30,11 +30,11 @@ public class AppUser {
         this.login = login;
     }
 
-    public String getPassword() {
-        return password;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 }

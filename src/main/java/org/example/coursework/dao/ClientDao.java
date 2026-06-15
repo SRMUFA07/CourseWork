@@ -16,7 +16,7 @@ public class ClientDao {
     public List<Client> findAll() throws SQLException {
         String sql = """
                 SELECT id_client, id_user, name, ownership_type, address, phone
-                FROM client
+                FROM clients
                 ORDER BY id_client
                 """;
 
@@ -35,7 +35,7 @@ public class ClientDao {
     public Optional<Client> findById(long idClient) throws SQLException {
         String sql = """
                 SELECT id_client, id_user, name, ownership_type, address, phone
-                FROM client
+                FROM clients
                 WHERE id_client = ?
                 """;
 
@@ -56,7 +56,7 @@ public class ClientDao {
     public Optional<Client> findByUserId(long idUser) throws SQLException {
         String sql = """
                 SELECT id_client, id_user, name, ownership_type, address, phone
-                FROM client
+                FROM clients
                 WHERE id_user = ?
                 """;
 
@@ -76,7 +76,7 @@ public class ClientDao {
 
     public long create(Client client) throws SQLException {
         String sql = """
-                INSERT INTO client (id_user, name, ownership_type, address, phone)
+                INSERT INTO clients (id_user, name, ownership_type, address, phone)
                 VALUES (?, ?, ?, ?, ?)
                 """;
 
@@ -99,7 +99,7 @@ public class ClientDao {
 
     public boolean update(Client client) throws SQLException {
         String sql = """
-                UPDATE client
+                UPDATE clients
                 SET id_user = ?, name = ?, ownership_type = ?, address = ?, phone = ?
                 WHERE id_client = ?
                 """;
@@ -114,7 +114,7 @@ public class ClientDao {
     }
 
     public boolean deleteById(long idClient) throws SQLException {
-        String sql = "DELETE FROM client WHERE id_client = ?";
+        String sql = "DELETE FROM clients WHERE id_client = ?";
 
         Connection connection = DatabaseConnection.getInstance().getConnection();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
