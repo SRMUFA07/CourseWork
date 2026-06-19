@@ -12,7 +12,7 @@ public class CourseWorkApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(CourseWorkApplication.class.getResource("view/main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-        stage.setTitle("Investment Management System");
+        stage.setTitle("Рахимов Шероз Махмадхуджаевич | гр. 251-362");
         stage.setScene(scene);
         stage.show();
     }
