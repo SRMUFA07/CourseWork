@@ -92,7 +92,7 @@ public class ClientDao {
                     return idClient;
                 }
 
-                throw new SQLException("Creating client failed, no ID obtained.");
+                throw new SQLException("Не удалось создать клиента: идентификатор не получен.");
             }
         }
     }

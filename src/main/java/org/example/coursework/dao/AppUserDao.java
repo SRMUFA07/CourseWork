@@ -61,7 +61,7 @@ public class AppUserDao {
                     return idUser;
                 }
 
-                throw new SQLException("Creating user failed, no ID obtained.");
+                throw new SQLException("Не удалось создать пользователя: идентификатор не получен.");
             }
         }
     }

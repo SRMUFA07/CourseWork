@@ -54,20 +54,20 @@ public class ClientService {
 
     private void requireAuthorized(UserSession session) {
         if (session == null) {
-            throw new SecurityException("User is not authorized.");
+            throw new SecurityException("Пользователь не авторизован.");
         }
     }
 
     private void requireAdmin(UserSession session) {
         requireAuthorized(session);
         if (!session.hasRole("ADMIN")) {
-            throw new SecurityException("Only ADMIN can manage clients.");
+            throw new SecurityException("Управлять клиентами может только администратор.");
         }
     }
 
     private void validateClient(Client client) {
         if (client.getIdUser() <= 0) {
-            throw new IllegalArgumentException("ID пользователя должен быть положительным числом.");
+            throw new IllegalArgumentException("Идентификатор пользователя должен быть положительным числом.");
         }
 
         if (isBlank(client.getName()) || isBlank(client.getOwnershipType())

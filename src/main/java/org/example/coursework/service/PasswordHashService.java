@@ -19,7 +19,7 @@ public class PasswordHashService {
 
     public String hash(String password) {
         if (password == null) {
-            throw new IllegalArgumentException("Password must not be null.");
+            throw new IllegalArgumentException("Пароль не должен быть null.");
         }
 
         byte[] salt = new byte[SALT_BYTES];
@@ -59,7 +59,7 @@ public class PasswordHashService {
             SecretKeyFactory factory = SecretKeyFactory.getInstance(HASH_ALGORITHM);
             return factory.generateSecret(spec).getEncoded();
         } catch (NoSuchAlgorithmException | InvalidKeySpecException exception) {
-            throw new IllegalStateException("Password hashing is not available.", exception);
+            throw new IllegalStateException("Хеширование пароля недоступно.", exception);
         }
     }
 }

@@ -56,7 +56,7 @@ public class RegistrationService {
             long idUser = appUserDao.create(appUser);
 
             Role clientRole = roleDao.findByName(CLIENT_ROLE_NAME)
-                    .orElseThrow(() -> new SQLException("Role CLIENT not found."));
+                    .orElseThrow(() -> new SQLException("Роль клиента не найдена."));
             roleUserDao.create(new RoleUser(clientRole.getIdRole(), idUser));
 
             Client client = new Client(0, idUser, name.trim(), ownershipType.trim(), address.trim(), phone.trim());
