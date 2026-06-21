@@ -1,0 +1,3 @@
+org/example/coursework/service/PasswordHashServiceTest.class
+org/example/coursework/service/PasswordValidatorTest.class
+org/example/coursework/service/ServiceCrudIntegrationTest.class

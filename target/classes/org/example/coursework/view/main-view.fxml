@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.coursework.controller.MainController">
+  <center>
+    <ScrollPane fitToWidth="true">
+      <content>
+        <VBox alignment="CENTER" spacing="12.0">
+          <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+          </padding>
+
+          <Label text="Система управления инвестициями" style="-fx-font-size: 20px;"/>
+          <Label fx:id="statusLabel"/>
+
+          <VBox fx:id="authPane" alignment="CENTER" spacing="12.0">
+            <Label text="Вход в систему"/>
+            <HBox alignment="CENTER" spacing="8.0">
+              <TextField fx:id="loginField" promptText="Логин"/>
+              <PasswordField fx:id="passwordField" promptText="Пароль"/>
+            </HBox>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="loginButton" text="Войти" onAction="#handleLogin"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Регистрация клиента"/>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Логин" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="registerLoginField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Пароль" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+              <PasswordField fx:id="registerPasswordField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+              <Label text="Название" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="registerNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Тип собственности" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="registerOwnershipTypeField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+              <Label text="Адрес" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+              <TextField fx:id="registerAddressField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+              <Label text="Телефон" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+              <TextField fx:id="registerPhoneField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+            </GridPane>
+            <Button text="Зарегистрировать клиента" onAction="#handleRegisterClient"/>
+          </VBox>
+
+          <VBox fx:id="appPane" alignment="CENTER" spacing="12.0">
+            <HBox alignment="CENTER" spacing="12.0">
+              <Label fx:id="userLabel"/>
+              <Label fx:id="rolesLabel"/>
+              <Button fx:id="logoutButton" text="Выйти" onAction="#handleLogout"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Мои регистрационные данные"/>
+            <HBox alignment="CENTER" spacing="8.0">
+              <TextField fx:id="accountLoginField" promptText="Новый логин"/>
+              <PasswordField fx:id="accountPasswordField" promptText="Новый пароль или пусто"/>
+              <Button fx:id="updateAccountButton" text="Сохранить данные" onAction="#handleUpdateAccount"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Пользователи"/>
+            <TableView fx:id="usersTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="userIdColumn" text="Идентификатор" prefWidth="120.0"/>
+                <TableColumn fx:id="userLoginColumn" text="Логин" prefWidth="180.0"/>
+                <TableColumn fx:id="userRolesColumn" text="Роли" prefWidth="180.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="userIdField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Логин" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+              <TextField fx:id="userLoginField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+              <Label text="Пароль" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <PasswordField fx:id="userPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Роль" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="userRoleField" promptText="ADMIN или CLIENT" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createUserButton" text="Добавить" onAction="#handleCreateUser"/>
+              <Button fx:id="deleteUserButton" text="Удалить" onAction="#handleDeleteUser"/>
+              <Button text="Очистить" onAction="#handleClearUserForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Клиенты"/>
+            <TableView fx:id="clientsTable" prefHeight="240.0">
+              <columns>
+                <TableColumn fx:id="idClientColumn" text="Идентификатор клиента" prefWidth="150.0"/>
+                <TableColumn fx:id="idUserColumn" text="Идентификатор пользователя" prefWidth="170.0"/>
+                <TableColumn fx:id="nameColumn" text="Название" prefWidth="180.0"/>
+                <TableColumn fx:id="ownershipTypeColumn" text="Тип" prefWidth="90.0"/>
+                <TableColumn fx:id="addressColumn" text="Адрес" prefWidth="240.0"/>
+                <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="130.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор клиента" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="idClientField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Идентификатор пользователя" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+              <TextField fx:id="idUserField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+              <Label text="Название" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Тип собственности" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="ownershipTypeField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+              <Label text="Адрес" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+              <TextField fx:id="addressField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+              <Label text="Телефон" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+              <TextField fx:id="phoneField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createClientButton" text="Добавить" onAction="#handleCreateClient"/>
+              <Button fx:id="updateClientButton" text="Сохранить" onAction="#handleUpdateClient"/>
+              <Button fx:id="deleteClientButton" text="Удалить" onAction="#handleDeleteClient"/>
+              <Button text="Очистить" onAction="#handleClearClientForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Ценные бумаги"/>
+            <TableView fx:id="securitiesTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="idSecurityColumn" text="Идентификатор" prefWidth="110.0"/>
+                <TableColumn fx:id="securityNameColumn" text="Название" prefWidth="220.0"/>
+                <TableColumn fx:id="securityTypeColumn" text="Тип" prefWidth="160.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="idSecurityField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Название" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="securityNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Тип" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="securityTypeField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createSecurityButton" text="Добавить" onAction="#handleCreateSecurity"/>
+              <Button fx:id="updateSecurityButton" text="Сохранить" onAction="#handleUpdateSecurity"/>
+              <Button fx:id="deleteSecurityButton" text="Удалить" onAction="#handleDeleteSecurity"/>
+              <Button text="Очистить" onAction="#handleClearSecurityForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Котировки"/>
+            <TableView fx:id="quotesTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="idQuoteColumn" text="Идентификатор" prefWidth="110.0"/>
+                <TableColumn fx:id="quotePriceColumn" text="Цена" prefWidth="130.0"/>
+                <TableColumn fx:id="quoteDateColumn" text="Дата" prefWidth="130.0"/>
+                <TableColumn fx:id="quoteTimeColumn" text="Время" prefWidth="130.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="idQuoteField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Цена" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="quotePriceField" promptText="165.5000" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Дата" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="quoteDateField" promptText="2025-03-10" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+              <Label text="Время" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+              <TextField fx:id="quoteTimeField" promptText="10:00:00" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createQuoteButton" text="Добавить" onAction="#handleCreateQuote"/>
+              <Button fx:id="updateQuoteButton" text="Сохранить" onAction="#handleUpdateQuote"/>
+              <Button fx:id="deleteQuoteButton" text="Удалить" onAction="#handleDeleteQuote"/>
+              <Button text="Очистить" onAction="#handleClearQuoteForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Связь ценных бумаг и котировок"/>
+            <TableView fx:id="securityQuotesTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="idSecurityQuoteColumn" text="Идентификатор связи" prefWidth="150.0"/>
+                <TableColumn fx:id="securityQuoteIdQuoteColumn" text="Идентификатор котировки" prefWidth="170.0"/>
+                <TableColumn fx:id="securityQuoteIdSecurityColumn" text="Идентификатор ценной бумаги" prefWidth="190.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор связи" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="idSecurityQuoteField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Идентификатор котировки" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="securityQuoteIdQuoteField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Идентификатор ценной бумаги" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="securityQuoteIdSecurityField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createSecurityQuoteButton" text="Добавить" onAction="#handleCreateSecurityQuote"/>
+              <Button fx:id="updateSecurityQuoteButton" text="Сохранить" onAction="#handleUpdateSecurityQuote"/>
+              <Button fx:id="deleteSecurityQuoteButton" text="Удалить" onAction="#handleDeleteSecurityQuote"/>
+              <Button text="Очистить" onAction="#handleClearSecurityQuoteForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Банковские депозиты"/>
+            <TableView fx:id="bankDepositsTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="idDepositColumn" text="Идентификатор" prefWidth="110.0"/>
+                <TableColumn fx:id="bankDepositNameColumn" text="Название" prefWidth="260.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="idDepositField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Название" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="bankDepositNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createBankDepositButton" text="Добавить" onAction="#handleCreateBankDeposit"/>
+              <Button fx:id="updateBankDepositButton" text="Сохранить" onAction="#handleUpdateBankDeposit"/>
+              <Button fx:id="deleteBankDepositButton" text="Удалить" onAction="#handleDeleteBankDeposit"/>
+              <Button text="Очистить" onAction="#handleClearBankDepositForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Портфели"/>
+            <TableView fx:id="portfoliosTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="idPortfolioColumn" text="Идентификатор портфеля" prefWidth="170.0"/>
+                <TableColumn fx:id="portfolioIdClientColumn" text="Идентификатор клиента" prefWidth="160.0"/>
+                <TableColumn fx:id="portfolioFormationDateColumn" text="Дата формирования" prefWidth="160.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор портфеля" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="idPortfolioField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Идентификатор клиента" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="portfolioIdClientField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Дата формирования" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="portfolioFormationDateField" promptText="2025-01-10" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createPortfolioButton" text="Добавить" onAction="#handleCreatePortfolio"/>
+              <Button fx:id="updatePortfolioButton" text="Сохранить" onAction="#handleUpdatePortfolio"/>
+              <Button fx:id="deletePortfolioButton" text="Удалить" onAction="#handleDeletePortfolio"/>
+              <Button text="Очистить" onAction="#handleClearPortfolioForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Банковские депозиты в портфелях"/>
+            <TableView fx:id="portfolioBankDepositsTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="portfolioBankDepositIdPortfolioColumn" text="Идентификатор портфеля" prefWidth="170.0"/>
+                <TableColumn fx:id="portfolioBankDepositIdDepositColumn" text="Идентификатор депозита" prefWidth="160.0"/>
+                <TableColumn fx:id="portfolioBankDepositTermMonthsColumn" text="Срок, мес." prefWidth="110.0"/>
+                <TableColumn fx:id="portfolioBankDepositInterestRateColumn" text="Процент" prefWidth="110.0"/>
+                <TableColumn fx:id="portfolioBankDepositAmountColumn" text="Сумма" prefWidth="140.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор портфеля" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="portfolioBankDepositIdPortfolioField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Идентификатор депозита" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+              <TextField fx:id="portfolioBankDepositIdDepositField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+              <Label text="Срок, мес." GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="portfolioBankDepositTermMonthsField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Процент" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="portfolioBankDepositInterestRateField" promptText="8.50" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+              <Label text="Сумма" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+              <TextField fx:id="portfolioBankDepositAmountField" promptText="100000.00" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createPortfolioBankDepositButton" text="Добавить" onAction="#handleCreatePortfolioBankDeposit"/>
+              <Button fx:id="updatePortfolioBankDepositButton" text="Сохранить" onAction="#handleUpdatePortfolioBankDeposit"/>
+              <Button fx:id="deletePortfolioBankDepositButton" text="Удалить" onAction="#handleDeletePortfolioBankDeposit"/>
+              <Button text="Очистить" onAction="#handleClearPortfolioBankDepositForm"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Ценные бумаги в портфелях"/>
+            <TableView fx:id="portfolioSecurityQuotesTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="portfolioSecurityQuoteIdPortfolioColumn" text="Идентификатор портфеля" prefWidth="170.0"/>
+                <TableColumn fx:id="portfolioSecurityQuoteIdSecurityQuoteColumn" text="Идентификатор связи котировки" prefWidth="210.0"/>
+                <TableColumn fx:id="portfolioSecurityQuoteQuantityColumn" text="Количество" prefWidth="120.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор портфеля" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="portfolioSecurityQuoteIdPortfolioField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Идентификатор связи котировки" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+              <TextField fx:id="portfolioSecurityQuoteIdSecurityQuoteField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+              <Label text="Количество" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <TextField fx:id="portfolioSecurityQuoteQuantityField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createPortfolioSecurityQuoteButton" text="Добавить" onAction="#handleCreatePortfolioSecurityQuote"/>
+              <Button fx:id="updatePortfolioSecurityQuoteButton" text="Сохранить" onAction="#handleUpdatePortfolioSecurityQuote"/>
+              <Button fx:id="deletePortfolioSecurityQuoteButton" text="Удалить" onAction="#handleDeletePortfolioSecurityQuote"/>
+              <Button text="Очистить" onAction="#handleClearPortfolioSecurityQuoteForm"/>
+            </HBox>
+          </VBox>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

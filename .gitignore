@@ -1,4 +1,6 @@
 target/
+skills/
+~$*.docx
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

@@ -1,0 +1,4 @@
+--patch-module
+org.example.coursework=_
+--add-reads
+org.example.coursework=ALL-UNNAMED
