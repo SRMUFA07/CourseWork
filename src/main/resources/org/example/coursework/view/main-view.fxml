@@ -72,6 +72,31 @@
             </HBox>
 
             <Separator/>
+            <Label text="Пользователи"/>
+            <TableView fx:id="usersTable" prefHeight="180.0">
+              <columns>
+                <TableColumn fx:id="userIdColumn" text="Идентификатор" prefWidth="120.0"/>
+                <TableColumn fx:id="userLoginColumn" text="Логин" prefWidth="180.0"/>
+                <TableColumn fx:id="userRolesColumn" text="Роли" prefWidth="180.0"/>
+              </columns>
+            </TableView>
+            <GridPane hgap="8.0" vgap="8.0">
+              <Label text="Идентификатор" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+              <TextField fx:id="userIdField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+              <Label text="Логин" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+              <TextField fx:id="userLoginField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+              <Label text="Пароль" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+              <PasswordField fx:id="userPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+              <Label text="Роль" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+              <TextField fx:id="userRoleField" promptText="ADMIN или CLIENT" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER" spacing="8.0">
+              <Button fx:id="createUserButton" text="Добавить" onAction="#handleCreateUser"/>
+              <Button fx:id="deleteUserButton" text="Удалить" onAction="#handleDeleteUser"/>
+              <Button text="Очистить" onAction="#handleClearUserForm"/>
+            </HBox>
+
+            <Separator/>
             <Label text="Клиенты"/>
             <TableView fx:id="clientsTable" prefHeight="240.0">
               <columns>

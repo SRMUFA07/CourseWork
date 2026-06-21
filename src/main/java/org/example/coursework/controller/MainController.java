@@ -18,6 +18,7 @@ import org.example.coursework.model.Quote;
 import org.example.coursework.model.Role;
 import org.example.coursework.model.Security;
 import org.example.coursework.model.SecurityQuote;
+import org.example.coursework.model.UserAccount;
 import org.example.coursework.service.AccountService;
 import org.example.coursework.service.AuthService;
 import org.example.coursework.service.BankDepositService;
@@ -29,6 +30,7 @@ import org.example.coursework.service.QuoteService;
 import org.example.coursework.service.RegistrationService;
 import org.example.coursework.service.SecurityQuoteService;
 import org.example.coursework.service.SecurityService;
+import org.example.coursework.service.UserAccountService;
 import org.example.coursework.service.UserSession;
 
 import java.math.BigDecimal;
@@ -55,6 +57,7 @@ public class MainController {
     private final PortfolioSecurityQuoteService portfolioSecurityQuoteService = new PortfolioSecurityQuoteService();
     private final RegistrationService registrationService = new RegistrationService();
     private final AccountService accountService = new AccountService();
+    private final UserAccountService userAccountService = new UserAccountService();
     private UserSession currentSession;
 
     @FXML
@@ -131,6 +134,36 @@ public class MainController {
 
     @FXML
     private Button deleteClientButton;
+
+    @FXML
+    private TableView<UserAccount> usersTable;
+
+    @FXML
+    private TableColumn<UserAccount, String> userIdColumn;
+
+    @FXML
+    private TableColumn<UserAccount, String> userLoginColumn;
+
+    @FXML
+    private TableColumn<UserAccount, String> userRolesColumn;
+
+    @FXML
+    private TextField userIdField;
+
+    @FXML
+    private TextField userLoginField;
+
+    @FXML
+    private PasswordField userPasswordField;
+
+    @FXML
+    private TextField userRoleField;
+
+    @FXML
+    private Button createUserButton;
+
+    @FXML
+    private Button deleteUserButton;
 
     @FXML
     private TableView<Security> securitiesTable;
@@ -383,6 +416,7 @@ public class MainController {
 
     @FXML
     private void initialize() {
+        configureUserTable();
         configureClientTable();
         configureSecurityTable();
         configureQuoteTable();
@@ -403,6 +437,7 @@ public class MainController {
             Optional<UserSession> session = authService.login(login, password);
             if (session.isPresent()) {
                 currentSession = session.get();
+                loadUsers();
                 loadClients();
                 loadSecurities();
                 loadQuotes();
@@ -418,6 +453,7 @@ public class MainController {
             statusLabel.setText("Неверный логин или пароль.");
         } catch (SQLException exception) {
             currentSession = null;
+            usersTable.getItems().clear();
             clientsTable.getItems().clear();
             securitiesTable.getItems().clear();
             quotesTable.getItems().clear();
@@ -426,6 +462,7 @@ public class MainController {
             portfoliosTable.getItems().clear();
             portfolioBankDepositsTable.getItems().clear();
             portfolioSecurityQuotesTable.getItems().clear();
+            clearUserForm();
             clearClientForm();
             clearSecurityForm();
             clearQuoteForm();
@@ -443,6 +480,7 @@ public class MainController {
     private void handleLogout() {
         currentSession = null;
         passwordField.clear();
+        usersTable.getItems().clear();
         clientsTable.getItems().clear();
         securitiesTable.getItems().clear();
         quotesTable.getItems().clear();
@@ -460,6 +498,7 @@ public class MainController {
         clearPortfolioBankDepositForm();
         clearPortfolioSecurityQuoteForm();
         clearAccountForm();
+        clearUserForm();
         showLoggedOutState();
     }
 
@@ -559,6 +598,53 @@ public class MainController {
     @FXML
     private void handleClearClientForm() {
         clearClientForm();
+    }
+
+    @FXML
+    private void handleCreateUser() {
+        try {
+            userAccountService.create(
+                    currentSession,
+                    userLoginField.getText(),
+                    userPasswordField.getText(),
+                    userRoleField.getText()
+            );
+            loadUsers();
+            clearUserForm();
+            statusLabel.setText("Пользователь добавлен.");
+        } catch (IllegalArgumentException | SecurityException exception) {
+            showWarning(exception.getMessage());
+        } catch (SQLException exception) {
+            statusLabel.setText("Ошибка базы данных при добавлении пользователя.");
+        }
+    }
+
+    @FXML
+    private void handleDeleteUser() {
+        try {
+            long idUser = parseLong(userIdField.getText(), "Идентификатор пользователя");
+            if (userAccountService.delete(currentSession, idUser)) {
+                loadUsers();
+                loadClients();
+                loadPortfolios();
+                loadPortfolioBankDeposits();
+                loadPortfolioSecurityQuotes();
+                clearUserForm();
+                statusLabel.setText("Пользователь удален.");
+                return;
+            }
+
+            showWarning("Пользователь не найден.");
+        } catch (IllegalArgumentException | SecurityException exception) {
+            showWarning(exception.getMessage());
+        } catch (SQLException exception) {
+            statusLabel.setText("Ошибка базы данных при удалении пользователя.");
+        }
+    }
+
+    @FXML
+    private void handleClearUserForm() {
+        clearUserForm();
     }
 
     @FXML
@@ -965,6 +1051,21 @@ public class MainController {
         clearPortfolioSecurityQuoteForm();
     }
 
+    private void configureUserTable() {
+        userIdColumn.setCellValueFactory(cellData ->
+                new javafx.beans.property.SimpleStringProperty(String.valueOf(cellData.getValue().getIdUser())));
+        userLoginColumn.setCellValueFactory(cellData ->
+                new javafx.beans.property.SimpleStringProperty(cellData.getValue().getLogin()));
+        userRolesColumn.setCellValueFactory(cellData ->
+                new javafx.beans.property.SimpleStringProperty(cellData.getValue().getRoles()));
+
+        usersTable.getSelectionModel().selectedItemProperty().addListener((observable, oldUser, newUser) -> {
+            if (newUser != null) {
+                fillUserForm(newUser);
+            }
+        });
+    }
+
     private void configureClientTable() {
         idClientColumn.setCellValueFactory(cellData ->
                 new javafx.beans.property.SimpleStringProperty(String.valueOf(cellData.getValue().getIdClient())));
@@ -1102,6 +1203,7 @@ public class MainController {
         passwordField.setDisable(true);
         loginButton.setDisable(true);
         logoutButton.setDisable(false);
+        usersTable.setDisable(!userAccountService.canManageUsers(currentSession));
         clientsTable.setDisable(false);
         securitiesTable.setDisable(false);
         quotesTable.setDisable(false);
@@ -1123,6 +1225,7 @@ public class MainController {
         updateAccountButton.setDisable(false);
         accountLoginField.setDisable(false);
         accountPasswordField.setDisable(false);
+        setUserControlsEnabled(userAccountService.canManageUsers(currentSession));
         setClientControlsEnabled(clientService.canManageClients(currentSession));
         setSecurityControlsEnabled(securityService.canManageSecurities(currentSession));
         setQuoteControlsEnabled(quoteService.canManageQuotes(currentSession));
@@ -1140,6 +1243,7 @@ public class MainController {
         passwordField.setDisable(false);
         loginButton.setDisable(false);
         logoutButton.setDisable(true);
+        usersTable.setDisable(true);
         clientsTable.setDisable(true);
         securitiesTable.setDisable(true);
         quotesTable.setDisable(true);
@@ -1148,6 +1252,7 @@ public class MainController {
         portfoliosTable.setDisable(true);
         portfolioBankDepositsTable.setDisable(true);
         portfolioSecurityQuotesTable.setDisable(true);
+        setUserControlsEnabled(false);
         setClientControlsEnabled(false);
         setSecurityControlsEnabled(false);
         setQuoteControlsEnabled(false);
@@ -1177,6 +1282,16 @@ public class MainController {
             case "CLIENT" -> "Клиент";
             default -> roleName;
         };
+    }
+
+    private void loadUsers() throws SQLException {
+        if (!userAccountService.canManageUsers(currentSession)) {
+            usersTable.getItems().clear();
+            return;
+        }
+
+        List<UserAccount> users = userAccountService.findAll(currentSession);
+        usersTable.getItems().setAll(users);
     }
 
     private void loadClients() throws SQLException {
@@ -1377,6 +1492,13 @@ public class MainController {
         phoneField.setText(client.getPhone());
     }
 
+    private void fillUserForm(UserAccount userAccount) {
+        userIdField.setText(String.valueOf(userAccount.getIdUser()));
+        userLoginField.setText(userAccount.getLogin());
+        userPasswordField.clear();
+        userRoleField.setText(userAccount.getRoles());
+    }
+
     private void fillSecurityForm(Security security) {
         idSecurityField.setText(String.valueOf(security.getIdSecurity()));
         securityNameField.setText(security.getName());
@@ -1494,6 +1616,22 @@ public class MainController {
     private void clearAccountForm() {
         accountLoginField.clear();
         accountPasswordField.clear();
+    }
+
+    private void clearUserForm() {
+        userIdField.clear();
+        userLoginField.clear();
+        userPasswordField.clear();
+        userRoleField.clear();
+        usersTable.getSelectionModel().clearSelection();
+    }
+
+    private void setUserControlsEnabled(boolean enabled) {
+        userLoginField.setDisable(!enabled);
+        userPasswordField.setDisable(!enabled);
+        userRoleField.setDisable(!enabled);
+        createUserButton.setDisable(!enabled);
+        deleteUserButton.setDisable(!enabled);
     }
 
     private void setClientControlsEnabled(boolean enabled) {

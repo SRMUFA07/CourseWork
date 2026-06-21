@@ -40,6 +40,7 @@ class ServiceCrudIntegrationTest {
     private final PortfolioService portfolioService = new PortfolioService();
     private final PortfolioBankDepositService portfolioBankDepositService = new PortfolioBankDepositService();
     private final PortfolioSecurityQuoteService portfolioSecurityQuoteService = new PortfolioSecurityQuoteService();
+    private final UserAccountService userAccountService = new UserAccountService();
 
     private Connection connection;
     private boolean oldAutoCommit;
@@ -69,7 +70,8 @@ class ServiceCrudIntegrationTest {
                 List.of(new Role(1, "ADMIN"))
         );
 
-        String login = "integration_client_" + System.nanoTime();
+        long uniqueSuffix = System.nanoTime();
+        String login = "integration_client_" + uniqueSuffix;
         String passwordHash = passwordHashService.hash("SmokePass1!");
         AppUser appUser = new AppUser(0, login, passwordHash);
         long idUser = appUserDao.create(appUser);
@@ -78,10 +80,12 @@ class ServiceCrudIntegrationTest {
                 List.of(new Role(2, "CLIENT"))
         );
 
-        Client client = new Client(0, idUser, "Integration Client", "ООО", "Test address", "+79990000001");
+        String initialPhone = "+798" + String.format("%08d", uniqueSuffix % 100_000_000L);
+        String updatedPhone = "+797" + String.format("%08d", uniqueSuffix % 100_000_000L);
+        Client client = new Client(0, idUser, "Integration Client", "ООО", "Test address", initialPhone);
         long idClient = clientService.create(adminSession, client);
         client.setName("Integration Client Updated");
-        client.setPhone("+79990000002");
+        client.setPhone(updatedPhone);
         assertTrue(clientService.update(adminSession, client));
 
         Security security = new Security(0, "Integration Security", "Акция");
@@ -139,6 +143,29 @@ class ServiceCrudIntegrationTest {
         assertTrue(bankDepositService.delete(adminSession, idDeposit));
         assertTrue(clientService.delete(adminSession, idClient));
         assertTrue(appUserDao.deleteById(idUser));
+    }
+
+    @Test
+    void adminCanCreateListAndDeleteUserAccount() throws SQLException {
+        UserSession adminSession = new UserSession(
+                new AppUser(1, "integration_admin", "unused"),
+                List.of(new Role(1, "ADMIN"))
+        );
+
+        String login = "integration_user_" + System.nanoTime();
+        long idUser = userAccountService.create(adminSession, login, "SmokePass1!", "CLIENT");
+
+        try {
+            assertTrue(userAccountService.findAll(adminSession).stream()
+                    .anyMatch(user -> user.getIdUser() == idUser
+                            && login.equals(user.getLogin())
+                            && user.getRoles().contains("CLIENT")));
+            assertThrows(IllegalArgumentException.class, () -> userAccountService.delete(adminSession, 1));
+            assertTrue(userAccountService.delete(adminSession, idUser));
+            assertTrue(appUserDao.findById(idUser).isEmpty());
+        } finally {
+            appUserDao.deleteById(idUser);
+        }
     }
 
     private void assertClientCanSeeOnlyOwnRows(UserSession clientSession, long idClient, long idPortfolio,

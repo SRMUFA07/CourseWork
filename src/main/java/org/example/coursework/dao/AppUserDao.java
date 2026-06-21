@@ -8,9 +8,26 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class AppUserDao {
+    public List<AppUser> findAll() throws SQLException {
+        String sql = "SELECT id_user, login, password_hash FROM users ORDER BY id_user";
+
+        Connection connection = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            List<AppUser> users = new ArrayList<>();
+            while (resultSet.next()) {
+                users.add(mapAppUser(resultSet));
+            }
+
+            return users;
+        }
+    }
+
     public Optional<AppUser> findById(long idUser) throws SQLException {
         String sql = "SELECT id_user, login, password_hash FROM users WHERE id_user = ?";
 
