@@ -1,5 +1,6 @@
 package org.example.coursework.service;
 
+import org.example.coursework.dao.AppUserDao;
 import org.example.coursework.dao.ClientDao;
 import org.example.coursework.model.Client;
 
@@ -10,13 +11,15 @@ import java.util.Optional;
 public class ClientService {
     private static final String PHONE_PATTERN = "^\\+?[0-9]{10,15}$";
 
+    private final AppUserDao appUserDao;
     private final ClientDao clientDao;
 
     public ClientService() {
-        this(new ClientDao());
+        this(new AppUserDao(), new ClientDao());
     }
 
-    public ClientService(ClientDao clientDao) {
+    public ClientService(AppUserDao appUserDao, ClientDao clientDao) {
+        this.appUserDao = appUserDao;
         this.clientDao = clientDao;
     }
 
@@ -34,12 +37,14 @@ public class ClientService {
     public long create(UserSession session, Client client) throws SQLException {
         requireAdmin(session);
         validateClient(client);
+        validateClientRelations(client, 0);
         return clientDao.create(client);
     }
 
     public boolean update(UserSession session, Client client) throws SQLException {
         requireAdmin(session);
         validateClient(client);
+        validateClientRelations(client, client.getIdClient());
         return clientDao.update(client);
     }
 
@@ -77,6 +82,32 @@ public class ClientService {
 
         if (!client.getPhone().trim().matches(PHONE_PATTERN)) {
             throw new IllegalArgumentException("Телефон должен содержать 10-15 цифр и может начинаться с '+'.");
+        }
+
+        client.setName(client.getName().trim());
+        client.setOwnershipType(client.getOwnershipType().trim());
+        client.setAddress(client.getAddress().trim());
+        client.setPhone(client.getPhone().trim());
+    }
+
+    private void validateClientRelations(Client client, long currentClientId) throws SQLException {
+        if (appUserDao.findById(client.getIdUser()).isEmpty()) {
+            throw new IllegalArgumentException("Пользователь с таким идентификатором не найден.");
+        }
+
+        Optional<Client> clientByUser = clientDao.findByUserId(client.getIdUser());
+        if (clientByUser.isPresent() && clientByUser.get().getIdClient() != currentClientId) {
+            throw new IllegalArgumentException("У этого пользователя уже есть карточка клиента.");
+        }
+
+        Optional<Client> clientByPhone = clientDao.findByPhone(client.getPhone());
+        if (clientByPhone.isPresent() && clientByPhone.get().getIdClient() != currentClientId) {
+            throw new IllegalArgumentException("Клиент с таким телефоном уже существует.");
+        }
+
+        Optional<Client> clientByNameAndAddress = clientDao.findByNameAndAddress(client.getName(), client.getAddress());
+        if (clientByNameAndAddress.isPresent() && clientByNameAndAddress.get().getIdClient() != currentClientId) {
+            throw new IllegalArgumentException("Клиент с таким названием и адресом уже существует.");
         }
     }
 

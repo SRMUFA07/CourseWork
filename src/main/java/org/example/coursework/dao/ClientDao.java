@@ -74,6 +74,49 @@ public class ClientDao {
         }
     }
 
+    public Optional<Client> findByPhone(String phone) throws SQLException {
+        String sql = """
+                SELECT id_client, id_user, name, ownership_type, address, phone
+                FROM clients
+                WHERE phone = ?
+                """;
+
+        Connection connection = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, phone);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(mapClient(resultSet));
+                }
+
+                return Optional.empty();
+            }
+        }
+    }
+
+    public Optional<Client> findByNameAndAddress(String name, String address) throws SQLException {
+        String sql = """
+                SELECT id_client, id_user, name, ownership_type, address, phone
+                FROM clients
+                WHERE name = ? AND address = ?
+                """;
+
+        Connection connection = DatabaseConnection.getInstance().getConnection();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setString(2, address);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return Optional.of(mapClient(resultSet));
+                }
+
+                return Optional.empty();
+            }
+        }
+    }
+
     public long create(Client client) throws SQLException {
         String sql = """
                 INSERT INTO clients (id_user, name, ownership_type, address, phone)
